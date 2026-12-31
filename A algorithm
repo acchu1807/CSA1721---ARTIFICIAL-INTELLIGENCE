@@ -1,0 +1,30 @@
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2), ('E', 5)],
+    'C': [('F', 3)],
+    'D': [],
+    'E': [('F', 1)],
+    'F': []
+}
+h = {
+    'A': 6,
+    'B': 4,
+    'C': 3,
+    'D': 2,
+    'E': 1,
+    'F': 0
+}
+def astar(start, goal):
+    open_list = [(start, 0, [start])]
+    while open_list:
+        open_list.sort(key=lambda x: x[1] + h[x[0]])
+        node, cost, path = open_list.pop(0)
+        if node == goal:
+            print("Shortest Path:", path)
+            print("Total Cost:", cost)
+            return
+        for neighbour, weight in graph[node]:
+            new_cost = cost + weight
+            new_path = path + [neighbour]
+            open_list.append((neighbour, new_cost, new_path))
+astar('A', 'F')
